@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Year's Reflection 2026</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientShift 5s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .reflection-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        
+        .reflection-table th, .reflection-table td {
+            padding: 15px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .reflection-table th {
+            background: rgba(0,0,0,0.3);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .reflection-table tr:nth-child(even) {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .reflection-table tr:hover {
+            background: rgba(255,255,255,0.2);
+            transition: background 0.3s ease;
+        }
+        
+        .clickable-text {
+            cursor: pointer;
+            padding: 2px 5px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .clickable-text:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+        
+        .clickable-text.speaking {
+            background: rgba(255,255,255,0.4);
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 200px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .reflection-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+            filter: saturate(100%);
+        }
+        
+        .image-container:hover .reflection-image {
+            filter: saturate(150%) hue-rotate(30deg);
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+        
+        .reflection-content {
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+        
+        .voice-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .voice-btn {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .voice-btn.active {
+            background: rgba(255,255,255,0.4);
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>New Year's Reflection 2026</h1>
+            <p>Isang pagmumuni-muni tungkol sa relasyon at pag-ibig</p>
+        </header>
+        
+        <div class="voice-controls">
+            <button class="voice-btn" id="maleVoiceBtn">Boses ng Lalaki</button>
+            <button class="voice-btn" id="femaleVoiceBtn">Boses ng Babae</button>
+        </div>
+        
+        <div class="image-gallery">
+            <div class="image-container">
+                <img src="https://picsum.photos/seed/love1/400/400.jpg" alt="Love Image 1" class="reflection-image">
+            </div>
+            <div class="image-container">
+                <img src="https://picsum.photos/seed/relationship2/400/400.jpg" alt="Relationship Image 2" class="reflection-image">
+            </div>
+            <div class="image-container">
+                <img src="https://picsum.photos/seed/reflection3/400/400.jpg" alt="Reflection Image 3" class="reflection-image">
+            </div>
+            <div class="image-container">
+                <img src="https://picsum.photos/seed/newyear4/400/400.jpg" alt="New Year Image 4" class="reflection-image">
+            </div>
+        </div>
+        
+        <table class="reflection-table">
+            <thead>
+                <tr>
+                    <th>Konsepto</th>
+                    <th>Paliwanag</th>
+                    <th>Pagkukumpara</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="clickable-text" data-text="Monogamy">Monogamy</span></td>
+                    <td><span class="clickable-text" data-text="Isang relasyon lamang sa isang panahon">Isang relasyon lamang sa isang panahon</span></td>
+                    <td><span class="clickable-text" data-text="Limitado pero mas simple">Limitado pero mas simple</span></td>
+                </tr>
+                <tr>
+                    <td><span class="clickable-text" data-text="Polyamory">Polyamory</span></td>
+                    <td><span class="clickable-text" data-text="Maraming relasyon nang sabay">Maraming relasyon nang sabay</span></td>
+                    <td><span class="clickable-text" data-text="Mas komplikado pero mas malawak">Mas komplikado pero mas malawak</span></td>
+                </tr>
+                <tr>
+                    <td><span class="clickable-text" data-text="Santa Claus">Santa Claus</span></td>
+                    <td><span class="clickable-text" data-text="Parang relasyon, kailangan ng regalo">Parang relasyon, kailangan ng regalo</span></td>
+                    <td><span class="clickable-text" data-text="Kung isa lang, maraming mag-iisip">Kung isa lang, maraming mag-iisip</span></td>
+                </tr>
+                <tr>
+                    <td><span class="clickable-text" data-text="Civil Engineering">Civil Engineering</span></td>
+                    <td><span class="clickable-text" data-text="Pagtatayo ng bahay">Pagtatayo ng bahay</span></td>
+                    <td><span class="clickable-text" data-text="Kailangan ng teamwork para matapos">Kailangan ng teamwork para matapos</span></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="reflection-content">
+            <p><span class="clickable-text" data-text="Hirap ng monogamy noh.">Hirap ng monogamy noh.</span> <span class="clickable-text" data-text="Paano nga magiging masaya yung mga Santa regalos ni Santa kung isa lang pwede.">Paano nga magiging masaya yung mga Santa regalos ni Santa kung isa lang pwede.</span> <span class="clickable-text" data-text="Kasi kapag na-shoot ko yung bola ko.">Kasi kapag na-shoot ko yung bola ko.</span> <span class="clickable-text" data-text="Aasa si Santa na mag-iistay sya sa North Pole.">Aasa si Santa na mag-iistay sya sa North Pole.</span> <span class="clickable-text" data-text="Ngayon kung ayaw mo umasa sa 1 is to 1.">Ngayon kung ayaw mo umasa sa 1 is to 1.</span> <span class="clickable-text" data-text="Damihin natin mga kabit.">Damihin natin mga kabit.</span> <span class="clickable-text" data-text="Hirap kasi pag hindi na-shoot yung bola ex na may third party.">Hirap kasi pag hindi na-shoot yung bola ex na may third party.</span> <span class="clickable-text" data-text="Kapag poly kasi mga yun.">Kapag poly kasi mga yun.</span> <span class="clickable-text" data-text="Wala silang kasalanan sa party lahat pwede ma-shoot.">Wala silang kasalanan sa party lahat pwede ma-shoot.</span> <span class="clickable-text" data-text="Ngayon kung ayaw nyo i-shoot yung bola at mono break ups kayo.">Ngayon kung ayaw nyo i-shoot yung bola at mono break ups kayo.</span> <span class="clickable-text" data-text="Sayo nayan.">Sayo nayan.</span> <span class="clickable-text" data-text="Wag nyo iwan si ex na may third party.">Wag nyo iwan si ex na may third party.</span> <span class="clickable-text" data-text="Sinasabi namin sa inyo.">Sinasabi namin sa inyo.</span> <span class="clickable-text" data-text="Kasalanan nyo nayun.">Kasalanan nyo nayun.</span> <span class="clickable-text" data-text="Hindi na namin kasalanan yun.">Hindi na namin kasalanan yun.</span> <span class="clickable-text" data-text="Tas isa pa paano nga makakamove on sina Santa Claus kung isa lang pwede.">Tas isa pa paano nga makakamove on sina Santa Claus kung isa lang pwede.</span> <span class="clickable-text" data-text="Siraul pala sila e.">Siraul pala sila e.</span> <span class="clickable-text" data-text="Kung ayaw nila sa 1 is to 1.">Kung ayaw nila sa 1 is to 1.</span> <span class="clickable-text" data-text="Dapat copy paste ayaw ko narin sa 1 is to 1.">Dapat copy paste ayaw ko narin sa 1 is to 1.</span> <span class="clickable-text" data-text="Civil engineering ka ba.">Civil engineering ka ba.</span> <span class="clickable-text" data-text="Hindi mo mabububuo yung bahay sa 24 hrs kapag isang ex yung nakipagbreak.">Hindi mo mabububuo yung bahay sa 24 hrs kapag isang ex yung nakipagbreak.</span> <span class="clickable-text" data-text="Kaya pala kapag isang jowa lang sira yung bahay at building.">Kaya pala kapag isang jowa lang sira yung bahay at building.</span> <span class="clickable-text" data-text="Kasi tanga yung baraha ng mga yun.">Kasi tanga yung baraha ng mga yun.</span> <span class="clickable-text" data-text="Kasi kapag isa lang daw.">Kasi kapag isa lang daw.</span> <span class="clickable-text" data-text="Sa bahay ka nalang.">Sa bahay ka nalang.</span> <span class="clickable-text" data-text="Walang bintana, kwarto, kama at iba pa.">Walang bintana, kwarto, kama at iba pa.</span> <span class="clickable-text" data-text="Kasi isang makina lang ng truck ng gasul ang pwede.">Kasi isang makina lang ng truck ng gasul ang pwede.</span> <span class="clickable-text" data-text="Ngayon kung dadamihin mo ito na parang jowas teamwork mabubuo mo yung bahay, bahay, building, kurtina at iba pa.">Ngayon kung dadamihin mo ito na parang jowas teamwork mabubuo mo yung bahay, bahay, building, kurtina at iba pa.</span> <span class="clickable-text" data-text="Kasi marami lahat sabay-sabay matibay third party marami pero kapag isang ex na may third party.">Kasi marami lahat sabay-sabay matibay third party marami pero kapag isang ex na may third party.</span> <span class="clickable-text" data-text="Sirain nyo na bahay.">Sirain nyo na bahay.</span> <span class="clickable-text" data-text="Damihin natin jowa ulit.">Damihin natin jowa ulit.</span> <span class="clickable-text" data-text="Pano kasi aandar ang jeep kung isa lang sasakay sa maniubra.">Pano kasi aandar ang jeep kung isa lang sasakay sa maniubra.</span> <span class="clickable-text" data-text="Hindi aandar yun kapag isang jowa lang.">Hindi aandar yun kapag isang jowa lang.</span> <span class="clickable-text" data-text="Kaya nya maraming jowa para battery ng gasolina.">Kaya nya maraming jowa para battery ng gasolina.</span> <span class="clickable-text" data-text="Aandar ang makina kapag marami para the more the merrier lahat masaya.">Aandar ang makina kapag marami para the more the merrier lahat masaya.</span> <span class="clickable-text" data-text="Kaya magkaiba yung ex vs. third party.">Kaya magkaiba yung ex vs. third party.</span> <span class="clickable-text" data-text="Kasi kung sya ayaw nya sa the one.">Kasi kung sya ayaw nya sa the one.</span> <span class="clickable-text" data-text="Dapat the ones nalang akala nyo madali yung move on sa isa mahirap yun e.">Dapat the ones nalang akala nyo madali yung move on sa isa mahirap yun e.</span> <span class="clickable-text" data-text="Sa monogamy kasi isa-isahin mo lang para maging tanga sila lahat.">Sa monogamy kasi isa-isahin mo lang para maging tanga sila lahat.</span> <span class="clickable-text" data-text="Pero sa polyamory kung marami kang network pagsabayin mo sila.">Pero sa polyamory kung marami kang network pagsabayin mo sila.</span> <span class="clickable-text" data-text="Wala kang talo dun.">Wala kang talo dun.</span> <span class="clickable-text" data-text="Libre lang jowain lahat.">Libre lang jowain lahat.</span> <span class="clickable-text" data-text="Ang masama dun kapag isa umayaw kasi isa pwede damihin nila ex nila bahala sila sa buhay nila.">Ang masama dun kapag isa umayaw kasi isa pwede damihin nila ex nila bahala sila sa buhay nila.</span> <span class="clickable-text" data-text="Ang tamang tao polyamory.">Ang tamang tao polyamory.</span> <span class="clickable-text" data-text="Kung papasok ka doon lahat loyal at nakakausap pero kung 1 is to 1 delikado hirap magmove on.">Kung papasok ka doon lahat loyal at nakakausap pero kung 1 is to 1 delikado hirap magmove on.</span> <span class="clickable-text" data-text="Sino tanga dapat sya lang tanga hindi sila.">Sino tanga dapat sya lang tanga hindi sila.</span> <span class="clickable-text" data-text="Kasi ang term na sila.">Kasi ang term na sila.</span> <span class="clickable-text" data-text="Sila nayun lahat sila akin kaya damihin natin yan.">Sila nayun lahat sila akin kaya damihin natin yan.</span> <span class="clickable-text" data-text="Para mapatunayan na di ka tanga damihin natin jowa para pag si ex bumalik kasi sya nakipagbreak sa past.">Para mapatunayan na di ka tanga damihin natin jowa para pag si ex bumalik kasi sya nakipagbreak sa past.</span> <span class="clickable-text" data-text="Pass nako dun.">Pass nako dun.</span> <span class="clickable-text" data-text="Bahala sila mag-away ng 1 is to 1 masaya pagmarami walang talo walang kakompetensya.">Bahala sila mag-away ng 1 is to 1 masaya pagmarami walang talo walang kakompetensya.</span> <span class="clickable-text" data-text="Walang labis walang kulang.">Walang labis walang kulang.</span></p>
+        </div>
+        
+        <footer>
+            <p>© 2026 New Year's Reflection. Lahat ng karapatan ay nakalaan.</p>
+        </footer>
+    </div>
+    
+    <div class="notification" id="notification"></div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Text-to-speech functionality
+            let currentVoice = null;
+            let maleVoice = null;
+            let femaleVoice = null;
+            
+            // Get available voices
+            function loadVoices() {
+                const voices = speechSynthesis.getVoices();
+                
+                // Find male and female voices (Filipino/Tagalog if available)
+                maleVoice = voices.find(voice => 
+                    voice.name.includes('Filipino') || 
+                    voice.name.includes('Tagalog') || 
+                    voice.lang.includes('fil') || 
+                    voice.lang.includes('tl') ||
+                    voice.name.toLowerCase().includes('male')
+                ) || voices.find(voice => voice.lang.includes('en-US'));
+                
+                femaleVoice = voices.find(voice => 
+                    voice.name.includes('Filipino') || 
+                    voice.name.includes('Tagalog') || 
+                    voice.lang.includes('fil') || 
+                    voice.lang.includes('tl') ||
+                    voice.name.toLowerCase().includes('female')
+                ) || voices.find(voice => voice.lang.includes('en-US'));
+                
+                // Default to male voice
+                currentVoice = maleVoice;
+            }
+            
+            // Load voices initially
+            loadVoices();
+            
+            // Reload voices when they change
+            speechSynthesis.onvoiceschanged = loadVoices;
+            
+            // Voice control buttons
+            const maleVoiceBtn = document.getElementById('maleVoiceBtn');
+            const femaleVoiceBtn = document.getElementById('femaleVoiceBtn');
+            
+            maleVoiceBtn.addEventListener('click', function() {
+                currentVoice = maleVoice;
+                showNotification('Boses ng lalaki ang napili');
+                updateActiveButton(maleVoiceBtn);
+            });
+            
+            femaleVoiceBtn.addEventListener('click', function() {
+                currentVoice = femaleVoice;
+                showNotification('Boses ng babae ang napili');
+                updateActiveButton(femaleVoiceBtn);
+            });
+            
+            function updateActiveButton(activeBtn) {
+                document.querySelectorAll('.voice-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                activeBtn.classList.add('active');
+            }
+            
+            // Set initial active button
+            maleVoiceBtn.classList.add('active');
+            
+            // Show notification
+            function showNotification(message) {
+                const notification = document.getElementById('notification');
+                notification.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Text-to-speech for clickable elements
+            document.querySelectorAll('.clickable-text').forEach(element => {
+                element.addEventListener('click', function() {
+                    const text = this.getAttribute('data-text');
+                    
+                    // Cancel any ongoing speech
+                    speechSynthesis.cancel();
+                    
+                    // Create new utterance
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.voice = currentVoice;
+                    utterance.rate = 0.9; // Slightly slower for Tagalog
+                    utterance.pitch = 1;
+                    utterance.volume = 1;
+                    
+                    // Add visual feedback
+                    this.classList.add('speaking');
+                    
+                    // Handle speech events
+                    utterance.onend = function() {
+                        element.classList.remove('speaking');
+                    };
+                    
+                    utterance.onerror = function(event) {
+                        element.classList.remove('speaking');
+                        showNotification('Nagkaproblema sa pagsasalita: ' + event.error);
+                    };
+                    
+                    // Speak the text
+                    speechSynthesis.speak(utterance);
+                });
+            });
+            
+            // Image glow effect with color change
+            document.querySelectorAll('.reflection-image').forEach(image => {
+                image.addEventListener('mouseenter', function() {
+                    const randomColor = Math.floor(Math.random()*16777215).toString(16);
+                    this.style.boxShadow = `0 0 20px #${randomColor}`;
+                });
+                
+                image.addEventListener('mouseleave', function() {
+                    this.style.boxShadow = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
